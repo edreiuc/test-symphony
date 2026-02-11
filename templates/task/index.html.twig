@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Task index{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1 class="mb-4">📋 Mis Tareas</h1>
+
+    <a href="{{ path('app_task_new') }}" class="btn btn-success mb-3">➕ Nueva Tarea</a>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Estado</th>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Fecha de Creación</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for task in tasks %}
+                <tr class="{{ task.completed ? 'table-success' : '' }}">
+                    <td>
+                        {% if task.completed %}
+                            <span class="badge bg-success">✓ Completada</span>
+                        {% else %}
+                            <span class="badge bg-warning">⏳ Pendiente</span>
+                        {% endif %}
+                    </td>
+                    <td class="{{ task.completed ? 'text-decoration-line-through' : '' }}">
+                        {{ task.title }}
+                    </td>
+                    <td>{{ task.description|slice(0, 50) }}{{ task.description|length > 50 ? '...' : '' }}</td>
+                    <td>{{ task.createdAt ? task.createdAt|date('d/m/Y H:i') : '' }}</td>
+                    <td>
+                        <a href="{{ path('app_task_show', {'id': task.id}) }}" class="btn btn-sm btn-info">👁️ Ver</a>
+                        <a href="{{ path('app_task_edit', {'id': task.id}) }}" class="btn btn-sm btn-primary">✏️ Editar</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">No hay tareas creadas todavía</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
