@@ -14,22 +14,26 @@ Un proyecto Symfony con soporte Docker para desarrollo y despliegue.
 ### Con Docker (Recomendado)
 
 1. Clonar el repositorio:
+
 ```bash
 git clone <repository-url>
 cd test-symphony
 ```
 
 2. Construir y ejecutar los contenedores:
+
 ```bash
 docker-compose up -d
 ```
 
 3. Instalar dependencias:
+
 ```bash
 docker-compose exec php composer install
 ```
 
 4. Crear la base de datos:
+
 ```bash
 docker-compose exec php php bin/console doctrine:database:create
 docker-compose exec php php bin/console doctrine:migrations:migrate
@@ -38,17 +42,20 @@ docker-compose exec php php bin/console doctrine:migrations:migrate
 ### Sin Docker (Desarrollo local)
 
 1. Instalar dependencias:
+
 ```bash
 composer install
 ```
 
 2. Crear la base de datos:
+
 ```bash
 php bin/console doctrine:database:create
 php bin/console doctrine:migrations:migrate
 ```
 
 3. Iniciar el servidor:
+
 ```bash
 symfony serve
 ```
@@ -68,6 +75,7 @@ public/           # Punto de entrada (index.php)
 ## Comandos útiles
 
 ### Desarrollo
+
 ```bash
 # Ejecutar servidor local
 symfony serve
@@ -77,6 +85,7 @@ docker-compose logs -f php
 ```
 
 ### Base de datos
+
 ```bash
 # Crear base de datos
 php bin/console doctrine:database:create
@@ -89,6 +98,7 @@ php bin/console doctrine:migrations:migrate prev
 ```
 
 ### Pruebas
+
 ```bash
 # Ejecutar todas las pruebas
 php bin/phpunit
@@ -98,6 +108,7 @@ php bin/phpunit tests/Controller/YourControllerTest.php
 ```
 
 ### Cache
+
 ```bash
 # Limpiar caché
 php bin/console cache:clear
